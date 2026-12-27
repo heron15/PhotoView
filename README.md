@@ -84,7 +84,7 @@ The full list is in the app under **Help → Keyboard Shortcuts** (⌘/).
 
 macOS asks once for each of Desktop, Documents and Downloads. PhotoView needs this to show the other photos of a folder.
 
-**Update:** PhotoView looks for a new version once a day and tells you in the window. **Install and Reopen** in Settings downloads it, checks that it is signed by the developer, replaces the app and shows your photo again. You can turn the daily check off, or look right away with **PhotoView → Check for Updates…**. macOS may ask for access to your folders again after an update.
+**Update:** PhotoView looks for a new version once a day and tells you in the window. **Install and Reopen** in Settings downloads it, checks that it is signed by the developer, replaces the app and shows your photo again. You can turn the daily check off, or look right away with **Check for Updates…** in the ⋯ menu. macOS may ask for access to your folders again after an update.
 
 **Remove:** move PhotoView to the Trash.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Settings and Check for Updates are now also in the ⋯ menu of the window, even when no photo is open.
+
 ## 1.1.0
 
 - PhotoView looks for a new version on GitHub once a day and installs it with one click. Every download is checked against the developer's signature first. Turn the daily check off in Settings.

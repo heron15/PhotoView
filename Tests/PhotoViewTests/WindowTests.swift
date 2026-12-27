@@ -34,6 +34,8 @@ final class WindowTests: XCTestCase {
         window.close()
         controller = nil
         UserDefaults.standard.removePersistentDomain(forName: defaultsName)
+        // macOS leaves the empty file behind.
+        try? FileManager.default.removeItem(at: URL.libraryDirectory.appending(path: "Preferences/\(defaultsName).plist"))
         try FileManager.default.removeItem(at: folder)
     }
 

@@ -103,8 +103,11 @@ private struct ViewerToolbar: ToolbarContent {
                 Button("Info", systemImage: "info.circle") { viewer.settings.showsInfo.toggle() }
                     .help("Info (I)")
                     .disabled(viewer.mode == .gallery)
-                MoreMenu(viewer: viewer)
             }
+        }
+        // Also without a photo, so that settings and updates can always be found.
+        if !viewer.isEditing {
+            ToolbarItem(placement: .primaryAction) { MoreMenu(viewer: viewer) }
         }
     }
 }
@@ -114,26 +117,35 @@ private struct MoreMenu: View {
 
     var body: some View {
         Menu("More", systemImage: "ellipsis.circle") {
-            Button("Export…") { viewer.exporting = viewer.targets }
-            Button("Print…") { send(#selector(ViewerWindowController.printPhoto(_:))) }
-            Button("Copy Text in Photo") { viewer.copyText() }
-            Divider()
-            Button("Rename…") { send(#selector(ViewerWindowController.renamePhoto(_:))) }
-            Button("Copy to Folder…") { send(#selector(ViewerWindowController.copyToFolder(_:))) }
-            Button("Move to Folder…") { send(#selector(ViewerWindowController.moveToFolder(_:))) }
-            Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting(viewer.targets) }
-            Button("Set as Desktop Picture") { send(#selector(ViewerWindowController.setDesktopPicture(_:))) }
-            if let url = viewer.current?.url {
-                Menu("Open With") {
-                    ForEach(PhotoSharing.otherApps(for: url), id: \.self) { app in
-                        Button(PhotoSharing.name(of: app)) { PhotoSharing.open(viewer.targets, with: app) }
-                    }
-                }
+            if !viewer.isEmpty {
+                photoItems
+                Divider()
             }
-            Divider()
-            SortMenu(viewer: viewer)
+            Button("Settings…") { send(#selector(AppDelegate.showSettings(_:))) }
+            Button("Check for Updates…") { send(#selector(AppDelegate.checkForUpdates(_:))) }
         }
         .help("More")
+    }
+
+    @ViewBuilder private var photoItems: some View {
+        Button("Export…") { viewer.exporting = viewer.targets }
+        Button("Print…") { send(#selector(ViewerWindowController.printPhoto(_:))) }
+        Button("Copy Text in Photo") { viewer.copyText() }
+        Divider()
+        Button("Rename…") { send(#selector(ViewerWindowController.renamePhoto(_:))) }
+        Button("Copy to Folder…") { send(#selector(ViewerWindowController.copyToFolder(_:))) }
+        Button("Move to Folder…") { send(#selector(ViewerWindowController.moveToFolder(_:))) }
+        Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting(viewer.targets) }
+        Button("Set as Desktop Picture") { send(#selector(ViewerWindowController.setDesktopPicture(_:))) }
+        if let url = viewer.current?.url {
+            Menu("Open With") {
+                ForEach(PhotoSharing.otherApps(for: url), id: \.self) { app in
+                    Button(PhotoSharing.name(of: app)) { PhotoSharing.open(viewer.targets, with: app) }
+                }
+            }
+        }
+        Divider()
+        SortMenu(viewer: viewer)
     }
 
     private func send(_ action: Selector) { NSApp.sendAction(action, to: nil, from: nil) }
