@@ -1,0 +1,24 @@
+name: Bug
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happens, and how can it be repeated?
+      description: Do not attach private photos. The file format and size are usually enough.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PhotoView version
+      description: PhotoView > About PhotoView
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: macOS version and Mac model
+    validations:
+      required: true
