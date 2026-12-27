@@ -3,9 +3,10 @@
 #
 #   OUTPUT_DIR     where the app is written (default: dist)
 #   SCRATCH_DIR    Swift build folder (default: .build)
-#   SIGN_IDENTITY  codesign identity. Default: your first Apple Development certificate, or "-"
-#                  (signed for this Mac only) if you have none. With "-", macOS asks for folder
-#                  permissions again after every rebuild.
+#   SIGN_IDENTITY  codesign identity. Default: the release certificate in ~/.config/photoview/signing.p12
+#                  (or the file named by PHOTOVIEW_CERTIFICATE), else your first Apple Development
+#                  certificate, or "-" (no certificate) if you have none. With "-", macOS asks for
+#                  folder permissions again after every rebuild.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -14,7 +15,22 @@ scratch="${SCRATCH_DIR:-$root/.build}"
 app="$output/PhotoView.app"
 
 identity="${SIGN_IDENTITY:-}"
-if [ -z "$identity" ]; then
+certificate="${PHOTOVIEW_CERTIFICATE:-$HOME/.config/photoview/signing.p12}"
+sign=(codesign --force --options runtime)
+if [ -z "$identity" ] && [ -f "$certificate" ]; then
+    # A keychain that only exists while this runs, so your own ones stay as they are and nothing asks for a password.
+    keys="$(mktemp -d)"
+    keychain="$keys/signing.keychain-db"
+    trap 'security delete-keychain "$keychain" 2>/dev/null || true; rm -rf "$keys"' EXIT
+    security create-keychain -p photoview "$keychain"
+    security set-keychain-settings "$keychain"
+    security unlock-keychain -p photoview "$keychain"
+    security import "$certificate" -k "$keychain" -P "${PHOTOVIEW_CERTIFICATE_PASSWORD:-maccare}" -T /usr/bin/codesign > /dev/null
+    security set-key-partition-list -S apple-tool:,apple: -s -k photoview "$keychain" > /dev/null
+    identity="$(security find-identity -p codesigning "$keychain" | awk '/"/ { print $2; exit }')"
+    [ -n "$identity" ] || { echo "$certificate holds no certificate for signing." >&2; exit 1; }
+    sign+=(--keychain "$keychain")
+elif [ -z "$identity" ]; then
     identity="$(security find-identity -v -p codesigning | awk '/Apple Development/ { print $2; exit }')"
 fi
 
@@ -32,6 +48,6 @@ cp "$root/LICENSE" "$app/Contents/Resources/LICENSE.txt"
 cp "$root/NOTICE.md" "$app/Contents/Resources/"
 strip -x "$app/Contents/MacOS/PhotoView"
 
-codesign --force --options runtime --sign "${identity:--}" "$app"
+"${sign[@]}" --sign "${identity:--}" "$app"
 codesign --verify --strict "$app"
 echo "Built $app"

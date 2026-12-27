@@ -84,7 +84,7 @@ The full list is in the app under **Help → Keyboard Shortcuts** (⌘/).
 
 macOS asks once for each of Desktop, Documents and Downloads. PhotoView needs this to show the other photos of a folder.
 
-**Update:** PhotoView looks for a new version once a day and tells you in the window. **Install and Reopen** in Settings downloads it, checks that it is signed by the developer, replaces the app and shows your photo again. You can turn the daily check off, or look right away with **Check for Updates…** in the ⋯ menu. macOS may ask for access to your folders again after an update.
+**Update:** PhotoView looks for a new version once a day and tells you in the window. **Install and Reopen** in Settings downloads it, checks that it is signed by the developer, replaces the app and shows your photo again. You can turn the daily check off, or look right away with **Check for Updates…** in the ⋯ menu. Your access to folders stays after an update. Only the step from 1.1.1 or older may ask for it once more.
 
 **Remove:** move PhotoView to the Trash.
 
@@ -108,6 +108,8 @@ scripts/release.sh      # publish the current version on GitHub, signed for the 
 ```
 
 `scripts/release.sh` signs the update with the private key in `~/.config/photoview/update-key`. `swift scripts/update-key.swift public` creates that key the first time and prints its public half, which belongs in `UpdateStore.publicKey`. Keep a copy of the key somewhere safe and never commit it: without it, installed copies cannot accept your next version. In a fork, also change `UpdateStore.repository`.
+
+The app itself is signed with the certificate in `~/.config/photoview/signing.p12`, the same one [MacCare](https://github.com/heron15/MacCare) uses. macOS ties permissions to it, so keep a copy and never commit it. In a fork, create your own with [signing-certificate.sh](https://github.com/heron15/MacCare/blob/main/scripts/signing-certificate.sh) and `MACCARE_CERTIFICATE=~/.config/photoview/signing.p12`.
 
 ## Structure
 

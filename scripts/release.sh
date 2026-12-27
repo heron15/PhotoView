@@ -12,6 +12,7 @@ notes="$(awk -v title="## $version" '$0 == title { found = 1; next } /^## / { fo
 [ -n "$notes" ] || { echo "Describe $version in CHANGELOG.md first." >&2; exit 1; }
 [ "$(swift scripts/update-key.swift public 2>/dev/null)" = "$(sed -n 's/.*static let publicKey = "\(.*\)".*/\1/p' Sources/PhotoView/Stores/UpdateStore.swift)" ] \
     || { echo "The key in ~/.config/photoview/update-key does not match publicKey in UpdateStore.swift." >&2; exit 1; }
+[ -f "${PHOTOVIEW_CERTIFICATE:-$HOME/.config/photoview/signing.p12}" ] || { echo "The certificate for releases is missing. See README.md." >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "Commit your changes first." >&2; exit 1; }
 git fetch --quiet origin
 [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "HEAD must match origin/main. Push or pull first." >&2; exit 1; }
@@ -20,8 +21,8 @@ scripts/test.sh
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-# Signed without a certificate, because a development certificate would publish your email address.
-SIGN_IDENTITY=- OUTPUT_DIR="$work" ARCHIVE="$work/PhotoView.zip" scripts/make-dmg.sh
+# Signed with the release certificate. A development certificate would publish your email address.
+SIGN_IDENTITY= OUTPUT_DIR="$work" ARCHIVE="$work/PhotoView.zip" scripts/make-dmg.sh
 # The name stays the same so that the "latest" download link always works.
 mv "$work/PhotoView-$version.dmg" "$work/PhotoView.dmg"
 # Installed copies only accept an update that carries this signature.

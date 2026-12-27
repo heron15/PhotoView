@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- **Folder access stays after an update.** Every version is now signed with the same certificate, so macOS recognizes PhotoView. After this update it may ask for your folders one more time.
+
 ## 1.1.1
 
 - Settings and Check for Updates are now also in the ⋯ menu of the window, even when no photo is open.
