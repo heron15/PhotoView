@@ -20,7 +20,8 @@ Fixes go into the next version. Older versions are not changed, so please check 
 - A photo file that makes PhotoView crash in a way that could run code.
 - A way to make PhotoView overwrite or permanently delete a photo. Edits and deletions must always leave the original in the Trash.
 - Hidden or cropped parts, or a removed location, that can still be read from a saved or exported photo.
-- Anything that sends photos or their details to somewhere else. PhotoView makes no network requests.
+- A way to make PhotoView install an update that the developer did not sign.
+- Anything that sends photos or their details to somewhere else. PhotoView only asks GitHub for new versions.
 
 ## Check a download
 

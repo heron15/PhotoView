@@ -19,6 +19,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Opening a photo from Finder has already made a window by now.
         if windows.isEmpty { newWindow(nil) }
         NSApp.activate()
+        environment.updates.onFound = { [weak self] release in
+            self?.frontWindow?.viewer.notice = Notice(text: "PhotoView \(release.version) is available", actionTitle: "Update…") { self?.showSettings(nil) }
+        }
+        environment.updates.start()
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
@@ -43,8 +47,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let urls = urls.filter { $0.isFileURL }
         guard !urls.isEmpty else { return }
         urls.forEach(NSDocumentController.shared.noteNewRecentDocumentURL)
-        let front = windows.first { $0.window?.isMainWindow == true } ?? windows.last
-        if !inNewWindow, let front, !front.viewer.isEditing || front.confirmLeavingEditor() {
+        if !inNewWindow, let front = frontWindow, !front.viewer.isEditing || front.confirmLeavingEditor() {
             front.open(urls)
         } else {
             makeWindow().open(urls)
@@ -70,7 +73,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func showSettings(_ sender: Any?) {
         if settingsWindow == nil {
-            let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsScreen(settings: environment.settings)))
+            let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsScreen(settings: environment.settings, updates: environment.updates) { [weak self] in self?.installUpdate() }))
             window.title = "Settings"
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false
@@ -79,6 +82,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         settingsWindow?.makeKeyAndOrderFront(nil)
     }
+
+    @objc func checkForUpdates(_ sender: Any?) {
+        showSettings(sender)
+        Task { await environment.updates.check() }
+    }
+
+    /// The app closes to update, so unsaved edits are settled before anything is downloaded.
+    private func installUpdate() {
+        guard windows.allSatisfy({ $0.confirmLeavingEditor() }) else { return }
+        Task { await environment.updates.install { self.frontWindow?.viewer.current?.url } }
+    }
+
+    private var frontWindow: ViewerWindowController? { windows.first { $0.window?.isMainWindow == true } ?? windows.last }
 
     private func makeWindow() -> ViewerWindowController {
         let controller = ViewerWindowController(environment: environment, cascadingFrom: windows.last?.window)

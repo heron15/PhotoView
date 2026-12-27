@@ -84,11 +84,13 @@ The full list is in the app under **Help → Keyboard Shortcuts** (⌘/).
 
 macOS asks once for each of Desktop, Documents and Downloads. PhotoView needs this to show the other photos of a folder.
 
+**Update:** PhotoView looks for a new version once a day and tells you in the window. **Install and Reopen** in Settings downloads it, checks that it is signed by the developer, replaces the app and shows your photo again. You can turn the daily check off, or look right away with **PhotoView → Check for Updates…**. macOS may ask for access to your folders again after an update.
+
 **Remove:** move PhotoView to the Trash.
 
 ## Privacy
 
-Everything happens on your Mac, including finding text and backgrounds. PhotoView makes no network requests, has no analytics and keeps no cache of your photos on disk. **Show in Maps** opens Apple Maps with the place of the photo, only when you click it.
+Everything happens on your Mac, including finding text and backgrounds. PhotoView has no analytics and keeps no cache of your photos on disk. It uses the internet for one thing only: asking GitHub for the newest version, and downloading it when you choose to. Nothing about you, your Mac or your photos is sent. **Show in Maps** opens Apple Maps with the place of the photo, only when you click it.
 
 Found a security problem? Please [report it privately](SECURITY.md).
 
@@ -102,8 +104,10 @@ scripts/test.sh         # run the tests; real windows open for a few seconds
 scripts/build-app.sh    # create dist/PhotoView.app
 scripts/make-dmg.sh     # create the installer, dist/PhotoView-<version>.dmg
 scripts/make-icon.sh    # redraw the app icon
-scripts/release.sh      # publish the current version on GitHub
+scripts/release.sh      # publish the current version on GitHub, signed for the app's own updates
 ```
+
+`scripts/release.sh` signs the update with the private key in `~/.config/photoview/update-key`. `swift scripts/update-key.swift public` creates that key the first time and prints its public half, which belongs in `UpdateStore.publicKey`. Keep a copy of the key somewhere safe and never commit it: without it, installed copies cannot accept your next version. In a fork, also change `UpdateStore.repository`.
 
 ## Structure
 
@@ -116,6 +120,7 @@ Sources/
     Viewing/         Zoom and slide show order
     Editing/         Edit steps, rendering, markup, crop, background
     Export/          Saving and converting
+    Updates/         Finds a new version, checks its signature and replaces the app
   PhotoView/
     App/             Windows, menus, keys
     Stores/          State of a window, the editor and settings

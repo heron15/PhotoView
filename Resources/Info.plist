@@ -2,48 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleExecutable</key>
-	<string>PhotoView</string>
-	<key>CFBundleIconFile</key>
-	<string>AppIcon</string>
-	<key>CFBundleIdentifier</key>
-	<string>local.photoview.app</string>
-	<key>CFBundleName</key>
-	<string>PhotoView</string>
 	<key>CFBundleDisplayName</key>
 	<string>PhotoView</string>
-	<key>CFBundlePackageType</key>
-	<string>APPL</string>
-	<key>CFBundleShortVersionString</key>
-	<string>1.0.0</string>
-	<key>CFBundleVersion</key>
-	<string>1</string>
-	<key>CFBundleInfoDictionaryVersion</key>
-	<string>6.0</string>
-	<key>LSApplicationCategoryType</key>
-	<string>public.app-category.photography</string>
-	<key>LSMinimumSystemVersion</key>
-	<string>15.0</string>
-	<key>NSHighResolutionCapable</key>
-	<true/>
-	<key>NSPrincipalClass</key>
-	<string>NSApplication</string>
-	<key>NSSupportsAutomaticTermination</key>
-	<false/>
-	<key>NSSupportsSuddenTermination</key>
-	<false/>
-	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 Heronmoy Biswas</string>
-	<key>NSDesktopFolderUsageDescription</key>
-	<string>PhotoView shows the photos in the folder you open.</string>
-	<key>NSDocumentsFolderUsageDescription</key>
-	<string>PhotoView shows the photos in the folder you open.</string>
-	<key>NSDownloadsFolderUsageDescription</key>
-	<string>PhotoView shows the photos in the folder you open.</string>
-	<key>NSRemovableVolumesUsageDescription</key>
-	<string>PhotoView shows the photos on the disk you open.</string>
-	<key>NSNetworkVolumesUsageDescription</key>
-	<string>PhotoView shows the photos on the server you open.</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -111,5 +71,45 @@
 			</array>
 		</dict>
 	</array>
+	<key>CFBundleExecutable</key>
+	<string>PhotoView</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.photoview.app</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>PhotoView</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.1.0</string>
+	<key>CFBundleVersion</key>
+	<string>2</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.photography</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>15.0</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>PhotoView shows the photos in the folder you open.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>PhotoView shows the photos in the folder you open.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>PhotoView shows the photos in the folder you open.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Heronmoy Biswas</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>PhotoView shows the photos on the server you open.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>PhotoView shows the photos on the disk you open.</string>
+	<key>NSSupportsAutomaticTermination</key>
+	<false/>
+	<key>NSSupportsSuddenTermination</key>
+	<false/>
 </dict>
 </plist>

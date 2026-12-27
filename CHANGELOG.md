@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- PhotoView looks for a new version on GitHub once a day and installs it with one click. Every download is checked against the developer's signature first. Turn the daily check off in Settings.
+- **PhotoView > Check for Updates…** looks right away.
+- The About window shows the developer, the source code and the license.
+
+Version 1.0.0 cannot update itself. Download this version once; later ones install from inside the app.
+
 ## 1.0.0
 
 First version.

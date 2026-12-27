@@ -6,6 +6,7 @@ import Foundation
 @MainActor
 final class AppEnvironment {
     let settings: SettingsStore
+    let updates = UpdateStore()
     let thumbnails = ThumbnailStore()
     let loader = PhotoLoader()
 

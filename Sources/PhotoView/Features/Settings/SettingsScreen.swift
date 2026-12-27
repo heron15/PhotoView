@@ -5,6 +5,8 @@ import SwiftUI
 
 struct SettingsScreen: View {
     @Bindable var settings: SettingsStore
+    let updates: UpdateStore
+    let installUpdate: () -> Void
     @State private var ownedCount = 0
     @State private var isClaiming = false
     @State private var message: String?
@@ -19,6 +21,7 @@ struct SettingsScreen: View {
                     Text(message ?? "Double-clicking a photo in Finder opens it here. macOS may ask you to confirm.")
                 }
             }
+            UpdateSection(updates: updates, install: installUpdate)
             Section("Viewing") {
                 Picker("Background", selection: $settings.backdrop) {
                     Text("Like the system").tag(SettingsStore.Backdrop.system)

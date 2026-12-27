@@ -45,6 +45,7 @@ enum MainMenu {
         servicesItem.submenu = services
         return build("PhotoView", [
             item("About PhotoView", #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
+            item("Check for Updates…", #selector(AppDelegate.checkForUpdates(_:))),
             nil,
             item("Settings…", #selector(AppDelegate.showSettings(_:)), ","),
             nil,
