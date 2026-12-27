@@ -1,6 +1,6 @@
 cask "photoview" do
-  version "1.1.1"
-  sha256 "8d871748cc7531f03c88b28c58d744ede6c7c0b34ef8e1963f3faf25014a5920"
+  version "1.1.2"
+  sha256 "9619b0c4b002a8205323bbf36ab024b967ea570d645a1b6a97ed2c6dabffd2ab"
 
   url "https://github.com/heron15/PhotoView/releases/download/v#{version}/PhotoView.dmg"
   name "PhotoView"
